@@ -1,0 +1,724 @@
+/* GENERAL */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 20% 30%, #0b0c36, #0d0e45, #0b0c36);
+}
+
+/* GALAXY STARS ANIMATION */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><circle cx="1" cy="1" r="1" fill="white" /><circle cx="50" cy="50" r="0.5" fill="white" /><circle cx="150" cy="100" r="0.7" fill="white" /></svg>') repeat;
+  animation: starsMove 200s linear infinite;
+  z-index: 0;
+}
+
+@keyframes starsMove {
+  from { transform: translate(0,0);}
+  to { transform: translate(-1000px, -1000px);}
+}
+
+/* SCREENS */
+.screen {
+  text-align: center;
+  padding: 40px;
+  margin-top: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+/* PIN SCREEN */
+#pin-screen input {
+  padding: 12px;
+  width: 200px;
+  border-radius: 12px;
+  border: 1px solid #6b5a7b;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+#pin-screen input::placeholder {
+  color: #ccc;
+}
+
+#pin-screen button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  background: #6b5a7b;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#pin-screen button:hover {
+  background: #9372c2;
+}
+
+.error {
+  color: #ff8080;
+  margin-top: 10px;
+}
+
+/* MAIN CONTENT */
+.love-title {
+  font-size: 2.4rem;
+  margin-bottom: 30px;
+  color: #e0c1ff;
+}
+
+/* CATEGORY BUTTONS */
+.category {
+  background: linear-gradient(135deg, #9372c2, #c0a3ff);
+  padding: 18px;
+  margin: 12px auto;
+  width: 80%;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 15px rgba(193,163,255,0.5);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+.category:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(193,163,255,0.8);
+  background: linear-gradient(135deg, #c0a3ff, #e3ccff);
+}
+
+/* FLOATING HEARTS */
+.hearts {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 25px;
+  animation: floatUp 4s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(1);}
+  100% {transform: translateY(-600px) scale(1.5);}
+}
+
+/* NEXT BUTTON */
+.next-button-container {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.next-button {
+  background: #6b5a7b;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.next-button:hover {
+  background: #9372c2;
+  transform: scale(1.03);
+}
+
+/* LETTER VIEW */
+#letter-view {
+  position: relative;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Galaxy animation behind paper */
+.galaxy-animation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+  margin-top: -300px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #9372c2, #6b5a7b, #c0a3ff, #9372c2);
+  filter: blur(40px) brightness(1.2);
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.galaxy-animation.animate {
+  animation: spinGalaxy 10s linear infinite;
+}
+
+@keyframes spinGalaxy {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Paper letter */
+.paper-letter {
+  position: relative;
+  background: rgba(255, 245, 254, 0.85);
+  padding: 40px 30px;
+  width: 70%;
+  margin: 0 auto;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  z-index: 1;
+  animation: floatPaper 6s ease-in-out infinite alternate;
+}
+
+@keyframes floatPaper {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.paper-letter p {
+  font-size: 1rem;
+  color: #0b0c36;
+  line-height: 1.5rem;
+  white-space: pre-line;
+}
+
+.back-btn {
+  margin-top: 20px;
+  background: #6b5a7b;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.back-btn:hover {
+  background: #9372c2;
+  transform: scale(1.05);
+}
+
+/* MAGICAL BIG GALAXY STAR EXPLOSION */
+.explosion-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.explosion-star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 1;
+  animation: explode 1s forwards;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* THIRD PART: SECRET ENVELOPE */
+#secret-section {
+  padding-top: 60px;
+  display: none;
+}
+
+.secret-title {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #e0c1ff;
+}
+
+.envelope-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.envelope {
+  width: 270px;
+  height: 190px;
+  position: relative;
+  cursor: pointer;
+}
+
+.envelope .body {
+  width: 100%;
+  height: 100%;
+  background: rgba(151,114,194,0.4);
+  border-radius: 10px;
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+.envelope .top-fold {
+  width: 100%;
+  height: 100px;
+  background: rgba(151,114,194,0.6);
+  position: absolute;
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: .7s ease;
+  z-index: 3;
+}
+
+.heart-btn {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform .3s, color .5s;
+  color: #ff99cc;
+}
+
+.heart-btn:hover {
+  transform: translateX(-50%) scale(1.25);
+  color: #ff66aa;
+}
+
+.paper {
+  width: 92%;
+  height: 160px;
+  background: rgba(255,245,254,0.8);
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, 40%);
+  border-radius: 12px;
+  padding: 15px;
+  opacity: 0;
+  transition: 1s;
+  z-index: 0;
+  box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+}
+
+.paper p {
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+  color: #0b0c36;
+}
+
+.envelope.open .top-fold {
+  transform: rotateX(180deg);
+  transform-origin: top;
+}
+
+.paper.show {
+  opacity: 1;
+  transform: translate(-50%, -40%);
+  z-index: 5;
+}
+
+.back-container {
+  margin-top: 40px;
+  
+}
+/* GENERAL */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 20% 30%, #0b0c36, #0d0e45, #0b0c36);
+}
+
+/* GALAXY STARS ANIMATION */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><circle cx="1" cy="1" r="1" fill="white" /><circle cx="50" cy="50" r="0.5" fill="white" /><circle cx="150" cy="100" r="0.7" fill="white" /></svg>') repeat;
+  animation: starsMove 200s linear infinite;
+  z-index: 0;
+}
+
+@keyframes starsMove {
+  from { transform: translate(0,0);}
+  to { transform: translate(-1000px, -1000px);}
+}
+
+/* SCREENS */
+.screen {
+  text-align: center;
+  padding: 40px;
+  margin-top: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+/* PIN SCREEN */
+#pin-screen input {
+  padding: 12px;
+  width: 200px;
+  border-radius: 12px;
+  border: 1px solid #6b5a7b;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+#pin-screen input::placeholder {
+  color: #ccc;
+}
+
+#pin-screen button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  background: #6b5a7b;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#pin-screen button:hover {
+  background: #9372c2;
+}
+
+.error {
+  color: #ff8080;
+  margin-top: 10px;
+}
+
+/* MAIN CONTENT */
+.love-title {
+  font-size: 2.4rem;
+  margin-bottom: 30px;
+  color: #e0c1ff;
+}
+
+/* CATEGORY BUTTONS */
+.category {
+  background: linear-gradient(135deg, #9372c2, #c0a3ff);
+  padding: 18px;
+  margin: 12px auto;
+  width: 80%;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 15px rgba(193,163,255,0.5);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+.category:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(193,163,255,0.8);
+  background: linear-gradient(135deg, #c0a3ff, #e3ccff);
+}
+
+/* FLOATING HEARTS */
+.hearts {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 25px;
+  animation: floatUp 4s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) scale(1);}
+  100% {transform: translateY(-600px) scale(1.5);}
+}
+
+/* NEXT BUTTON */
+.next-button-container {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.next-button {
+  background: #6b5a7b;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.next-button:hover {
+  background: #9372c2;
+  transform: scale(1.03);
+}
+
+/* LETTER VIEW */
+#letter-view {
+  position: relative;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Galaxy animation behind paper */
+.galaxy-animation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+  margin-top: -300px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #9372c2, #6b5a7b, #c0a3ff, #9372c2);
+  filter: blur(40px) brightness(1.2);
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.galaxy-animation.animate {
+  animation: spinGalaxy 10s linear infinite;
+}
+
+@keyframes spinGalaxy {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Paper letter */
+.paper-letter {
+  position: relative;
+  background: rgba(255, 245, 254, 0.85);
+  padding: 40px 30px;
+  width: 70%;
+  margin: 0 auto;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(242, 238, 238, 0.4);
+  z-index: 1;
+  animation: floatPaper 6s ease-in-out infinite alternate;
+}
+
+@keyframes floatPaper {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.paper-letter p {
+  font-size: 1rem;
+  color: #dfdfe8;
+  line-height: 1.5rem;
+  white-space: pre-line;
+}
+
+.back-btn {
+  margin-top: 20px;
+  background: #6b5a7b;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.back-btn:hover {
+  background: #9372c2;
+  transform: scale(1.05);
+}
+
+/* MAGICAL BIG GALAXY STAR EXPLOSION */
+.explosion-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.explosion-star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 1;
+  animation: explode 1s forwards;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* THIRD PART: SECRET ENVELOPE */
+#secret-section {
+  padding-top: 60px;
+  display: none;
+}
+
+.secret-title {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #e0c1ff;
+}
+
+.envelope-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.envelope {
+  width: 270px;
+  height: 190px;
+  position: relative;
+  cursor: pointer;
+}
+
+.envelope .body {
+  width: 100%;
+  height: 100%;
+  background: rgba(151,114,194,0.4);
+  border-radius: 10px;
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+.envelope .top-fold {
+  width: 100%;
+  height: 100px;
+  background: rgba(151,114,194,0.6);
+  position: absolute;
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: .7s ease;
+  z-index: 3;
+}
+
+.heart-btn {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform .3s, color .5s;
+  color: #ff99cc;
+}
+
+.heart-btn:hover {
+  transform: translateX(-50%) scale(1.25);
+  color: #ff66aa;
+}
+
+.paper {
+  width: 92%;
+  height: 160px;
+  background: rgba(255,245,254,0.8);
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, 40%);
+  border-radius: 12px;
+  padding: 15px;
+  opacity: 0;
+  transition: 1s;
+  z-index: 0;
+  box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+}
+
+.paper p {
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+  color: #0b0c36;
+}
+
+.envelope.open .top-fold {
+  transform: rotateX(180deg);
+  transform-origin: top;
+}
+
+.paper.show {
+  opacity: 1;
+  transform: translate(-50%, -40%);
+  z-index: 5;
+}
+
+.back-container {
+  margin-top: 40px;
+  
+}
+/* SECRET PICTURES - SHOW NORMALLY */
+.secret-pic {
+  width: 100px;           /* smaller size */
+  height: 100px;
+  margin: 8px;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.secret-pic.show {
+  opacity: 1;
+}
+

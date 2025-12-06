@@ -1,0 +1,220 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <title>For You 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+    </head>
+    <body>
+
+    <!-- PIN SCREEN -->
+    <div id="pin-screen" class="screen">
+    <h2 class="title">The pin is our anniversary</h2>
+    <input type="password" id="pinInput" placeholder="Enter PIN">
+    <button onclick="checkPin()">Unlock</button>
+    <p id="error" class="error"></p>
+    </div>
+
+    <!-- MAIN CONTENT (Second Part) -->
+    <div id="main-content" class="screen hidden">
+    <h1 class="love-title">Reasons Why I Loved You</h1>
+
+    <!-- CATEGORY VIEW -->
+    <div id="category-view" class="category-container">
+        <div class="category" onclick="showLetter('gentleness')">💜 Your gentleness</div>
+        <div class="category" onclick="showLetter('patience')">💜 Your patience</div>
+        <div class="category" onclick="showLetter('humor')">💜 Your humor</div>
+        <div class="category" onclick="showLetter('beauty')">💜 Your beauty</div>
+    </div>
+
+    <!-- LETTER VIEW -->
+    <div id="letter-view" class="hidden">
+        <div class="galaxy-animation"></div>
+        <div class="paper-letter">
+        <p id="letter-text"></p>
+        <button class="back-btn" onclick="backToCategories()">⟵ Back</button>
+        </div>
+    </div>
+
+    <div class="hearts"></div>
+
+    <div class="next-button-container">
+        <button onclick="showSecret()" class="next-button">Go to Secret Message ➜</button>
+    </div>
+    </div>
+
+    <!-- Third Part: Secret Envelope -->
+    <div id="secret-section" class="screen hidden">
+    <h2 class="secret-title">Secret Message For You</h2>
+
+    <div class="envelope-container">
+        <div class="envelope" id="envelope">
+        <div class="top-fold"></div>
+        <div class="body"></div>
+        <div class="heart-btn" onclick="openEnvelope()">💜</div>
+
+        <!-- Picture gallery -->
+        <div class="pictures-container hidden" id="pictures-container">
+            <img src="imagespic1.jpg" class="secret-pic">
+            <img src="imagespic2.jpg" class="secret-pic">
+            <img src="imagespic3.jpg" class="secret-pic">
+            <img src="imagespic4.jpg" class="secret-pic">
+            <img src="imagespic5.jpg" class="secret-pic">
+            <img src="imagespic6.jpg" class="secret-pic">
+            <img src="imagespic7.jpg" class="secret-pic">
+            <img src="imagespic8.jpg" class="secret-pic">
+            <img src="imagespic9.jpg" class="secret-pic">
+            <img src="imagespic10.jpg" class="secret-pic">
+        </div>
+
+        <!-- Final paper message -->
+        <div class="paper final-paper" id="final-paper">
+            <p>
+            I hope someday, kahit saglit lang, you remember how much I cared for you.
+            Even if everything changed, even if we’re no longer the same,
+            a piece of me still looks back at the version of us that felt safe.
+            <br><br>
+            Thank you for those memories.
+            </p>
+        </div>
+        </div>
+    </div>
+
+    <div class="back-container">
+        <button onclick="scrollToTop()" class="back-btn">⟵ Back to Top</button>
+    </div>
+    </div>
+
+    <script>
+    // PIN CHECK
+    function checkPin() {
+        const pin = document.getElementById("pinInput").value;
+        const error = document.getElementById("error");
+
+        if (pin === "101422") {
+        document.getElementById("pin-screen").classList.add("hidden");
+        document.getElementById("main-content").classList.remove("hidden");
+        } else {
+        error.textContent = "That's not the right PIN.";
+        }
+    }
+
+    const letters = {
+        gentleness: "You used to be more gentle with me before.",
+        patience: "Thank you so much for being this sweet and kind to me. I hope you felt the same way from my side.",
+        humor: "I really like your humor kahit nakakainis ka na minsan, the way your mind thinks, the way you talk and laugh, how you treat people around you.",
+        beauty: "I will always remind you that you are handsome because I want you to have confidence."
+    };
+
+    function explodeStars() {
+        const container = document.createElement("div");
+        container.classList.add("explosion-container");
+        document.body.appendChild(container);
+
+        const colors = ["#ffffff", "#ff99cc", "#9372c2", "#6b5a7b", "#c0a3ff", "#ffa6f2", "#d1b3ff"];
+
+        for (let i = 0; i < 70; i++) {
+        const star = document.createElement("div");
+        star.classList.add("explosion-star");
+        star.style.background = colors[Math.floor(Math.random() * colors.length)];
+        star.style.left = "50%";
+        star.style.top = "50%";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 50 + Math.random() * 300;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        star.style.setProperty("--x", x + "px");
+        star.style.setProperty("--y", y + "px");
+        star.style.animationDuration = 1 + Math.random() * 0.8 + "s";
+
+        container.appendChild(star);
+        }
+
+        setTimeout(() => container.remove(), 1500);
+    }
+
+    function showLetter(category) {
+        explodeStars();
+        setTimeout(() => {
+        document.getElementById('category-view').classList.add('hidden');
+        document.getElementById('letter-view').classList.remove('hidden');
+        document.getElementById('letter-text').textContent = letters[category];
+
+        const galaxy = document.querySelector('.galaxy-animation');
+        galaxy.classList.remove('animate');
+        void galaxy.offsetWidth;
+        galaxy.classList.add('animate');
+        }, 300);
+    }
+
+    function backToCategories() {
+        document.getElementById('letter-view').classList.add('hidden');
+        document.getElementById('category-view').classList.remove('hidden');
+    }
+
+    setInterval(() => {
+        const hearts = document.querySelector(".hearts");
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💜";
+        heart.style.left = Math.random() * 100 + "%";
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 800);
+
+    function showSecret() {
+        const secret = document.getElementById("secret-section");
+        secret.style.display = "block";
+        secret.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // OPEN ENVELOPE AND SCATTER PICTURES WITH ANIMATION
+    // OPEN ENVELOPE AND SCATTER PICTURES WITH ANIMATION
+    function openEnvelope() {
+    const envelope = document.getElementById("envelope");
+    const picturesContainer = document.getElementById("pictures-container");
+    const finalPaper = document.getElementById("final-paper");
+
+    envelope.classList.add("open");
+    picturesContainer.classList.remove("hidden");
+    const pics = picturesContainer.querySelectorAll("img");
+
+    pics.forEach((pic, index) => {
+        setTimeout(() => {
+        // Random positions for scattered effect
+        const randX = Math.random() * window.innerWidth * 0.9 - window.innerWidth * 0.45;
+        const randY = Math.random() * window.innerHeight * 0.7 - window.innerHeight * 0.35;
+        const randRot = Math.random() * 360 - 180;
+        const randScale = 0.3 + Math.random() * 0.2; // smaller pictures
+
+        pic.style.transform = `translate(${randX}px, ${randY}px) rotate(${randRot}deg) scale(${randScale})`;
+        pic.style.opacity = 1;
+        pic.style.transition = `all 1s ease ${index * 0.1}s`;
+
+        // Add floating animation class
+        pic.classList.add("floating-pic");
+        }, index * 120);
+    });
+
+    // Show final paper after all pictures scattered
+    setTimeout(() => {
+        finalPaper.classList.add("show");
+    }, pics.length * 130 + 500);
+    }
+
+
+        // Show final paper after all pictures scattered
+        setTimeout(() => {
+        finalPaper.classList.add("show");
+        }, pics.length * 50 + 100);
+    </script>
+    </body>
+    </html>
